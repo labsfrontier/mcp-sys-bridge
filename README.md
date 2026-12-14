@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/emblem.jpg" alt="MCP-SYS-BRIDGE — by LIMITLESS (Barbu Mario-Mihael)" width="100%" />
+</p>
+
 # mcp-sys-bridge
 
 **Author:** LIMITLESS (Barbu Mario-Mihael)
