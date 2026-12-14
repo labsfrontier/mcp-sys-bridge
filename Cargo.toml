@@ -1,0 +1,39 @@
+[package]
+name = "mcp-sys-bridge"
+version = "0.1.0"
+edition = "2021"
+authors = ["LIMITLESS (Barbu Mario-Mihael)"]
+description = "Production-grade Rust MCP server for safe system diagnostics, structured log streaming, and virtual-serial (PTY) telemetry."
+license-file = "LICENSE"
+publish = false
+readme = "README.md"
+keywords = ["mcp", "json-rpc", "serial", "pty", "diagnostics"]
+categories = ["command-line-utilities", "network-programming", "hardware-support"]
+
+[dependencies]
+axum = { version = "0.8", features = ["json", "tokio"] }
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+futures = "0.3"
+nix = { version = "0.31", features = ["fs", "poll", "term"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Pure-Rust POSIX/Win32 serial port abstraction (zero libudev system dependency on Linux).
+serial2 = "0.2"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "registry"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
